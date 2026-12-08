@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CLEAN PLUS | Admin Reviews</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 30px 16px;
+      font-family: Arial, sans-serif;
+      background: #f3f5f7;
+      color: #222;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+    }
+
+    h1 { color: #173d35; }
+
+    .panel {
+      background: white;
+      padding: 24px;
+      margin-bottom: 20px;
+      border-radius: 12px;
+      box-shadow: 0 3px 15px #0000000d;
+    }
+
+    input, button, select {
+      padding: 12px;
+      border-radius: 6px;
+      font-size: 15px;
+    }
+
+    input {
+      width: 100%;
+      border: 1px solid #ccc;
+      margin: 10px 0;
+    }
+
+    button {
+      border: 0;
+      cursor: pointer;
+      background: #173d35;
+      color: white;
+      margin: 5px 5px 5px 0;
+    }
+
+    button:disabled {
+      opacity: .6;
+      cursor: wait;
+    }
+
+    .reject { background: #b42318; }
+    .logout { background: #555; }
+    .review {
+      border: 1px solid #ddd;
+      padding: 18px;
+      border-radius: 8px;
+      margin-top: 15px;
+    }
+
+    .muted { color: #666; }
+    #dashboard { display: none; }
+    #message { margin-top: 12px; }
+  </style>
+</head>
+
+<body>
+  <main class="container">
+    <h1>CLEAN PLUS</h1>
+    <p class="muted">Customer Review Management</p>
+
+    <section class="panel" id="login-panel">
+      <h2>Admin Login</h2>
+      <form id="login-form">
+        <input
+          type="password"
+          id="admin-password"
+          placeholder="Enter admin password"
+          required
+          autocomplete="current-password"
+        >
+        <button type="submit">Login</button>
+      </form>
+      <p id="message" role="status"></p>
+    </section>
+
+    <section id="dashboard">
+      <div class="panel">
+        <h2>Review Dashboard</h2>
+        <button type="button" data-status="Pending">Pending</button>
+        <button type="button" data-status="Approved">Approved</button>
+        <button type="button" data-status="Rejected">Rejected</button>
+        <button type="button" id="logout" class="logout">Logout</button>
+        <p id="dashboard-message" role="status"></p>
+      </div>
+
+      <div class="panel">
+        <h2 id="list-heading">Pending Reviews</h2>
+        <div id="reviews-list">Loading...</div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>
