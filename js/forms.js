@@ -62,6 +62,13 @@
     const starBtns = Array.from(reviewForm.querySelectorAll('.star-picker__btn'));
     const ratingInput = document.getElementById('review-rating');
     const statusBox = document.getElementById('review-form-status');
+    const nameEl = document.getElementById('reviewer-name');
+    const textEl = document.getElementById('review-text');
+    const nameErr = document.getElementById('reviewer-name-error');
+    const ratingErr = document.getElementById('review-rating-error');
+    const textErr = document.getElementById('review-text-error');
+    const submitBtn = reviewForm.querySelector('button[type="submit"]');
+    let isSubmitting = false;
 
     function setRating(val) {
       ratingInput.value = String(val);
@@ -70,24 +77,36 @@
         btn.classList.toggle('is-selected', selected);
         btn.setAttribute('aria-pressed', selected ? 'true' : 'false');
       });
+      if (val >= 1) ratingErr.textContent = '';
     }
 
     starBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
+        if (isSubmitting) return;
         setRating(Number(btn.getAttribute('data-star')));
       });
     });
 
+    nameEl.addEventListener('input', () => {
+      if (nameEl.value.trim().length >= 2) {
+        nameErr.textContent = '';
+        nameEl.removeAttribute('aria-invalid');
+      }
+    });
+
+    textEl.addEventListener('input', () => {
+      if (textEl.value.trim().length >= 10) {
+        textErr.textContent = '';
+        textEl.removeAttribute('aria-invalid');
+      }
+    });
+
     reviewForm.addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (isSubmitting) return;
+
       statusBox.className = 'form-status';
       statusBox.textContent = '';
-
-      const nameEl = document.getElementById('reviewer-name');
-      const textEl = document.getElementById('review-text');
-      const nameErr = document.getElementById('reviewer-name-error');
-      const ratingErr = document.getElementById('review-rating-error');
-      const textErr = document.getElementById('review-text-error');
 
       nameErr.textContent = '';
       ratingErr.textContent = '';
@@ -95,22 +114,29 @@
       nameEl.removeAttribute('aria-invalid');
       textEl.removeAttribute('aria-invalid');
 
-      let valid = true;
-      if (!nameEl.value.trim()) {
-        nameErr.textContent = 'Please enter your name.';
+      const nameVal = nameEl.value.trim();
+      const ratingVal = Number(ratingInput.value);
+      const textVal = textEl.value.trim();
+
+      let firstInvalid = null;
+      if (nameVal.length < 2) {
+        nameErr.textContent = 'Please enter your name (at least 2 characters).';
         nameEl.setAttribute('aria-invalid', 'true');
-        valid = false;
+        firstInvalid = firstInvalid || nameEl;
       }
-      if (!ratingInput.value || Number(ratingInput.value) < 1) {
+      if (!Number.isInteger(ratingVal) || ratingVal < 1 || ratingVal > 5) {
         ratingErr.textContent = 'Please select a star rating from 1 to 5.';
-        valid = false;
+        firstInvalid = firstInvalid || starBtns[0];
       }
-      if (!textEl.value.trim() || textEl.value.trim().length < 10) {
+      if (textVal.length < 10) {
         textErr.textContent = 'Please write at least 10 characters for your review.';
         textEl.setAttribute('aria-invalid', 'true');
-        valid = false;
+        firstInvalid = firstInvalid || textEl;
       }
-      if (!valid) return;
+      if (firstInvalid) {
+        firstInvalid.focus();
+        return;
+      }
 
       const endpoint = (reviewForm.getAttribute('data-endpoint') || '').trim();
       const isConfigured =
@@ -121,13 +147,14 @@
       if (!isConfigured) {
         statusBox.className = 'form-status form-status--info is-visible';
         statusBox.textContent =
-          'Review submission endpoint is not connected yet, nothing was sent. Once the site owner configures the Formspree endpoint (data-endpoint), submitted reviews will be sent for moderation.';
+          'Review submission endpoint is not connected yet, nothing was sent.';
         return;
       }
 
-      const submitBtn = reviewForm.querySelector('button[type="submit"]');
+      isSubmitting = true;
       submitBtn.disabled = true;
-      submitBtn.textContent = 'Sending...';
+      submitBtn.setAttribute('aria-busy', 'true');
+      submitBtn.textContent = 'Sending Review...';
 
       try {
         const res = await fetch(endpoint, {
@@ -137,26 +164,46 @@
             Accept: 'application/json',
           },
           body: JSON.stringify({
-            name: nameEl.value.trim(),
-            rating: Number(ratingInput.value),
-            review: textEl.value.trim(),
+            name: nameVal,
+            rating: ratingVal,
+            ratingLabel: `${ratingVal} / 5 stars`,
+            review: textVal,
+            status: 'Pending approval',
+            _subject: `New CLEAN PLUS Review (${ratingVal}/5) — Pending Approval`,
             source: 'CLEAN PLUS Website Review Form',
           }),
         });
 
-        if (!res.ok) throw new Error('Submission failed');
+        let payload = null;
+        try {
+          payload = await res.json();
+        } catch {
+          payload = null;
+        }
+
+        if (!res.ok || !payload || payload.ok !== true) {
+          const detail =
+            payload && Array.isArray(payload.errors) && payload.errors.length
+              ? payload.errors.map((item) => item.message).join(' ')
+              : 'Submission could not be confirmed by Formspree.';
+          throw new Error(detail);
+        }
 
         reviewForm.reset();
         setRating(0);
         statusBox.className = 'form-status form-status--success is-visible';
-        statusBox.textContent =
-          'Thank you! Your review has been received for moderation. Submitted reviews are reviewed before publication and are not displayed automatically.';
+        statusBox.innerHTML =
+          '<strong>&#10003; Thank you for your feedback!</strong> Your review has been sent to CLEAN PLUS and will remain pending until reviewed and approved by our team.';
       } catch (err) {
         statusBox.className = 'form-status form-status--error is-visible';
         statusBox.textContent =
-          'Could not submit right now. Please try again later or message CLEAN PLUS on WhatsApp.';
+          err && err.message && err.message !== 'Failed to fetch'
+            ? `Unable to submit review: ${err.message}`
+            : 'Unable to submit your review right now. Please check your internet connection and try again, or contact CLEAN PLUS via WhatsApp.';
       } finally {
+        isSubmitting = false;
         submitBtn.disabled = false;
+        submitBtn.removeAttribute('aria-busy');
         submitBtn.textContent = 'Submit Review';
       }
     });

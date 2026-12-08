@@ -81,14 +81,17 @@ Then open `http://localhost:8080` in your browser.
 
 ---
 
-## 6. Connecting Customer Reviews (Free Formspree)
+## 6. Customer Reviews (Formspree Integration)
 
-On `reviews.html`, locate `<form id="review-form" data-endpoint="" novalidate>`:
+On `reviews.html`, `#review-form` is connected to Formspree via the `data-endpoint` attribute:
 
-1. Create a free form at [formspree.io](https://formspree.io/) using `cleanplus7x24@gmail.com`.
-2. Copy your endpoint URL (e.g., `https://formspree.io/f/abcdwxyz`).
-3. Set `data-endpoint="https://formspree.io/f/abcdwxyz"` in `reviews.html`.
-4. Until configured, submitting the form safely displays a notice that the endpoint is not connected yet and nothing was sent. Submitted reviews are sent for moderation and are never auto-published on the page.
+```html
+<form id="review-form" data-endpoint="https://formspree.io/f/xkjbgykl" novalidate>
+```
+
+- Submitted reviews (`name`, `rating`, `review`) are sent as JSON to Formspree with `status: "Pending approval"` and are **never** automatically published on the website.
+- While a submission is in flight, the submit button is disabled and duplicate submissions are blocked.
+- To change the endpoint in the future, update `data-endpoint` in `reviews.html`. If `data-endpoint` is cleared, the form safely warns that the endpoint is not connected yet and sends nothing.
 
 ---
 
@@ -101,8 +104,8 @@ On `reviews.html`, locate `<form id="review-form" data-endpoint="" novalidate>`:
 
 ## 8. What I Still Need From the Client
 
-1. **Missing Service Confirmation:** Please confirm whether a 7th service card was hidden between *Glass Cleaning* and *Sofa & Carpet Shampooing* in the original screenshots.
+1. **Missing Service Confirmation:** Please confirm whether a 7th service card was hidden between *Glass Cleaning* and **Sofa & Carpet Shampooing** in the original screenshots.
 2. **Real Project Photography:** Replace the stock photos in `assets/images/` with real before/after and team photos from CLEAN PLUS jobs.
-3. **Verified Customer Reviews:** Replace the clearly marked `SAMPLE / DEMO` Malayalam testimonials on `index.html` and `reviews.html` with real approved client testimonials (and connect your Formspree `data-endpoint` in `reviews.html`).
+3. **Verified Customer Reviews:** Replace the clearly marked `SAMPLE / DEMO` Malayalam testimonials on `index.html` and `reviews.html` with real approved client testimonials received via Formspree (`https://formspree.io/f/xkjbgykl`).
 4. **Verified Statistics / Milestones:** If you want animated counters (e.g., years in service, properties cleaned), provide verified figures to insert at the placeholder comment in `index.html` and `about.html`.
 5. **Verified Google Map Pin:** Share the exact Google Maps share link/embed coordinates for `MRA64, Eroorwest, Tripunithura, Kochi, Kerala – 682306` to enable the map placeholder in `contact.html`.

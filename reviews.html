@@ -149,11 +149,10 @@
           <h2 class="display-md" id="submit-review-heading" style="margin-bottom:0.75rem;">Submit a Review</h2>
           <p style="color:var(--ink-secondary);margin-bottom:1.75rem;">Submitted reviews are sent to the CLEAN PLUS team for moderation and are never published automatically as approved.</p>
 
-          <!-- FORMSPREE SETUP:
-               Replace data-endpoint="" below with your free Formspree endpoint URL,
-               e.g. data-endpoint="https://formspree.io/f/yourFormId".
-               When empty, the form clearly warns that nothing was sent. -->
-          <form id="review-form" data-endpoint="" novalidate>
+          <!-- FORMSPREE CONFIGURATION:
+               Customer reviews are submitted to the configured Formspree endpoint
+               below and remain pending until approved by CLEAN PLUS. -->
+          <form id="review-form" data-endpoint="https://formspree.io/f/xkjbgykl" novalidate>
             <div class="form-grid">
               <div class="field">
                 <label class="field__label" for="reviewer-name">Your Name <span class="field__req">*</span></label>
