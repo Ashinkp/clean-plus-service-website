@@ -216,8 +216,8 @@
         ok = false;
       }
 
-      const cleanedDigits = phoneEl.value.replace(/[\\s\\-()]/g, '').replace(/^\\+?91/, '').replace(/^0/, '');
-      if (!/^[6-9]\\d{9}$/.test(cleanedDigits)) {
+      const cleanedDigits = phoneEl.value.replace(/[\s\-()]/g, '').replace(/^\+?91/, '').replace(/^0/, '');
+      if (!/^[6-9]\d{9}$/.test(cleanedDigits)) {
         phoneErr.textContent = 'Please enter a valid 10-digit Indian mobile number.';
         phoneEl.setAttribute('aria-invalid', 'true');
         ok = false;
@@ -235,7 +235,7 @@
         `Name: ${nameEl.value.trim()}`,
         `Mobile: +91 ${cleanedDigits}`,
         `Enquiry: ${msgEl.value.trim()}`,
-      ].join('\\n');
+      ].join('\n');
 
       const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
       statusBox.className = 'form-status form-status--success is-visible';
