@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 120" width="360" height="120" role="img" aria-labelledby="c3-title c3-desc">
+  <title id="c3-title">CLEAN PLUS Logo Concept 3 — Atelier Portal</title>
+  <desc id="c3-desc">Structured geometric house portal with central plus aperture, emerging leaf motif, and curved brass ribbon.</desc>
+  <rect width="360" height="120" rx="12" fill="#0c1a14"/>
+  <g transform="translate(24, 18)">
+    <!-- Solid geometric house portal -->
+    <path d="M16 42 L42 18 L68 42 V72 H52 V54 C52 48.5 47.5 44 42 44 C36.5 44 32 48.5 32 54 V72 H16 Z" fill="none" stroke="#c9a85c" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Leaf emerging at base -->
+    <path d="M42 74 C42 62, 54 55, 64 58 C61 68, 52 75, 42 74 Z" fill="#4f9d62"/>
+    <!-- Central Plus -->
+    <path d="M42 29 V41 M36 35 H48" stroke="#f3eee2" stroke-width="2.8" stroke-linecap="round"/>
+    <!-- Outer ribbon swirl -->
+    <path d="M8 58 C12 78, 38 86, 68 77" fill="none" stroke="#4f9d62" stroke-width="2.4" stroke-linecap="round"/>
+    <!-- Sparkle -->
+    <path d="M72 16 L73.8 20.2 L78 22 L73.8 23.8 L72 28 L70.2 23.8 L66 22 L70.2 20.2 Z" fill="#c9a85c"/>
+  </g>
+  <text x="120" y="60" font-family="Georgia, 'Times New Roman', serif" font-size="30" font-weight="600" letter-spacing="2.5" fill="#f3eee2">CLEAN <tspan fill="#c9a85c">PLUS</tspan></text>
+  <text x="122" y="81" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" letter-spacing="2.2" fill="#a8b5ad">PROFESSIONAL DEEP CLEANING</text>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 72" width="320" height="72" role="img" aria-label="CLEAN PLUS — Professional Deep Cleaning Services">
+  <g transform="translate(4, 2) scale(0.76)">
+    <path d="M14 44 L44 16 L74 44" fill="none" stroke="#c9a85c" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M12 52 C16 74, 44 83, 68 71 C80 65, 84 52, 78 44" fill="none" stroke="#c9a85c" stroke-width="3" stroke-linecap="round"/>
+    <path d="M44 28 C57 33, 62 46, 54 58 C49 65, 39 65, 34 58 C26 46, 31 33, 44 28 Z" fill="#4f9d62"/>
+    <path d="M44 38 V54 M36 46 H52" stroke="#0c1a14" stroke-width="3.4" stroke-linecap="round"/>
+    <path d="M70 11 L72.4 17.6 L79 20 L72.4 22.4 L70 29 L67.6 22.4 L61 20 L67.6 17.6 Z" fill="#e2c57b"/>
+    <circle cx="21" cy="21" r="2.5" fill="#c9a85c"/>
+  </g>
+  <text x="82" y="38" font-family="Georgia, 'Times New Roman', serif" font-size="25" font-weight="600" letter-spacing="2" fill="#f3eee2">CLEAN <tspan fill="#c9a85c">PLUS</tspan></text>
+  <text x="83" y="55" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" letter-spacing="2" fill="#b4c0b8">PROFESSIONAL DEEP CLEANING</text>
+</svg>

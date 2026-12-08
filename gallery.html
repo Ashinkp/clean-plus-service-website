@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery — CLEAN PLUS | Professional Deep Cleaning Services</title>
+  <meta name="description" content="Explore residential, kitchen, bathroom, upholstery, glass, commercial, and water tank visuals from CLEAN PLUS.">
+  <link rel="icon" type="image/svg+xml" href="assets/logo/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Manrope:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header site-header--solid">
+    <div class="container header-inner">
+      <a class="brand-link" href="index.html" aria-label="CLEAN PLUS Home">
+        <img class="brand-logo-img" src="assets/logo/clean-plus-logo-dark.svg" alt="CLEAN PLUS" width="210" height="47">
+      </a>
+      <nav class="nav-desktop" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html">Home</a></li>
+          <li><a class="nav-link" href="about.html">About</a></li>
+          <li><a class="nav-link" href="services.html">Services</a></li>
+          <li><a class="nav-link" href="gallery.html" aria-current="page">Gallery</a></li>
+          <li><a class="nav-link" href="reviews.html">Reviews</a></li>
+          <li><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+        <a class="btn btn--primary btn--sm" href="booking.html" data-magnetic>Book Now</a>
+      </nav>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span class="nav-toggle__lines" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <ul class="mobile-menu__links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="gallery.html" aria-current="page">Gallery</a></li>
+      <li><a href="reviews.html">Reviews</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="booking.html">Book Now</a></li>
+    </ul>
+    <div class="mobile-menu__footer">
+      <a class="btn btn--primary" href="booking.html">Book Now</a>
+      <a class="btn btn--whatsapp" href="https://wa.me/918590761649?text=Hello%2C%20I%20am%20interested%20in%20your%20cleaning%20services.%20Could%20you%20please%20share%20more%20details%3F" target="_blank" rel="noopener noreferrer">WhatsApp Us</a>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="page-hero__glow" aria-hidden="true"></div>
+      <div class="container page-hero__inner" data-reveal>
+        <p class="editorial-note">Gallery</p>
+        <h1 class="display-xl" style="margin-bottom:1.2rem;">Attention to every surface.</h1>
+        <p class="lead">Filter by service area or select any photograph to inspect full-screen. Note: replace these stock photos with verified CLEAN PLUS project photography as it becomes available.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="gallery-filters" role="group" aria-label="Filter gallery by cleaning category">
+          <button class="filter-btn is-active" type="button" data-gallery-filter="all" aria-pressed="true">All</button>
+          <button class="filter-btn" type="button" data-gallery-filter="residential" aria-pressed="false">Residential</button>
+          <button class="filter-btn" type="button" data-gallery-filter="kitchen-bath" aria-pressed="false">Kitchen &amp; Bath</button>
+          <button class="filter-btn" type="button" data-gallery-filter="upholstery" aria-pressed="false">Sofa &amp; Upholstery</button>
+          <button class="filter-btn" type="button" data-gallery-filter="commercial-glass" aria-pressed="false">Commercial &amp; Glass</button>
+          <button class="filter-btn" type="button" data-gallery-filter="water-tank" aria-pressed="false">Water Tank</button>
+        </div>
+
+        <!-- HOW TO ADD OR REMOVE PHOTOS:
+             Add an image in assets/images/ and duplicate one <figure class="gallery-card"> block below
+             with data-category matching one of the filter buttons above. -->
+        <div class="masonry-grid">
+          <figure class="gallery-card" data-category="residential" data-title="Living room deep cleaning" data-reveal>
+            <button class="gallery-card__trigger" type="button" aria-label="View Living room deep cleaning full screen">
+              <img class="gallery-card__img" src="assets/images/hero-living-space.webp" alt="Spotless modern living space with warm lighting" width="1600" height="844" loading="lazy">
+            </button>
+            <figcaption class="gallery-card__caption">
+              <span>Living Space Refresh</span>
+              <span class="gallery-card__cat">Residential</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-category="kitchen-bath" data-title="Kitchen stove and countertop care" data-reveal>
+            <button class="gallery-card__trigger" type="button" aria-label="View Kitchen stove and countertop care full screen">
+              <img class="gallery-card__img" src="assets/images/gallery-kitchen-care.webp" alt="Cleaner sanitizing a kitchen stove and counter with spray bottle" width="1000" height="668" loading="lazy">
+            </button>
+            <figcaption class="gallery-card__caption">
+              <span>Kitchen Counter &amp; Stove</span>
+              <span class="gallery-card__cat">Kitchen &amp; Bath</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-category="upholstery" data-title="Carpet vacuuming care" data-reveal>
+            <button class="gallery-card__trigger" type="button" aria-label="View Carpet vacuuming care full screen">
+              <img class="gallery-card__img" src="assets/images/gallery-sofa-vacuum.webp" alt="Canister vacuum cleaner ready for patterned carpet care" width="1000" height="1333" loading="lazy">
+            </button>
+            <figcaption class="gallery-card__caption">
+              <span>Carpet &amp; Rug Vacuuming</span>
+              <span class="gallery-card__cat">Upholstery</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-category="commercial-glass" data-title="Commercial exterior glass facade cleaning" data-reveal>
+            <button class="gallery-card__trigger" type="button" aria-label="View Commercial exterior glass facade cleaning full screen">
+              <img class="gallery-card__img" src="assets/images/gallery-glass-squeegee.webp" alt="Commercial facade glass window cleaning on exterior lift" width="1000" height="647" loading="lazy">
+            </button>
+            <figcaption class="gallery-card__caption">
+              <span>Commercial Glass Facade</span>
+              <span class="gallery-card__cat">Commercial &amp; Glass</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-category="kitchen-bath" data-title="Marble bathroom detailing" data-reveal>
+            <button class="gallery-card__trigger" type="button" aria-label="View Marble bathroom detailing full screen">
+              <img class="gallery-card__img" src="assets/images/gallery-bathroom-marble.webp" alt="Clean modern marble bathroom vanity and mirror" width="1000" height="667" loading="lazy">
+            </button>
+            <figcaption class="gallery-card__caption">
+              <span>Bathroom Vanity &amp; Tiles</span>
+              <span class="gallery-card__cat">Kitchen &amp; Bath</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-category="residential" data-title="Floor and rug care" data-reveal>
+            <button class="gallery-card__trigger" type="button" aria-label="View Floor and rug care full screen">
+              <img class="gallery-card__img" src="assets/images/gallery-floor-care.webp" alt="Canister vacuum cleaner on a patterned living room rug and timber floor" width="1000" height="750" loading="lazy">
+            </button>
+            <figcaption class="gallery-card__caption">
+              <span>Floor &amp; Rug Care</span>
+              <span class="gallery-card__cat">Residential</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-category="kitchen-bath" data-title="Bright freestanding bath sanctuary" data-reveal>
+            <button class="gallery-card__trigger" type="button" aria-label="View Bright freestanding bath sanctuary full screen">
+              <img class="gallery-card__img" src="assets/images/gallery-bath-sanctuary.webp" alt="Spotless bathroom interior with freestanding bathtub" width="1000" height="668" loading="lazy">
+            </button>
+            <figcaption class="gallery-card__caption">
+              <span>Bath Fixture Detailing</span>
+              <span class="gallery-card__cat">Kitchen &amp; Bath</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-category="commercial-glass" data-title="Commercial surface polishing" data-reveal>
+            <button class="gallery-card__trigger" type="button" aria-label="View Commercial surface polishing full screen">
+              <img class="gallery-card__img" src="assets/images/gallery-furniture-polish.webp" alt="Wiping wooden table and commercial surface with microfiber cloth" width="1000" height="667" loading="lazy">
+            </button>
+            <figcaption class="gallery-card__caption">
+              <span>Furniture &amp; Desk Wipe-Down</span>
+              <span class="gallery-card__cat">Commercial &amp; Glass</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-category="water-tank" data-title="Rooftop water storage tank care" data-reveal>
+            <button class="gallery-card__trigger" type="button" aria-label="View Rooftop water storage tank care full screen">
+              <img class="gallery-card__img" src="assets/images/service-water-tank.webp" alt="Rooftop overhead water storage tanks" width="1200" height="800" loading="lazy">
+            </button>
+            <figcaption class="gallery-card__caption">
+              <span>Overhead Water Tanks</span>
+              <span class="gallery-card__cat">Water Tank</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Full-screen Keyboard Lightbox -->
+  <div class="lightbox" id="gallery-lightbox" role="dialog" aria-modal="true" aria-label="Image lightbox preview" aria-hidden="true">
+    <button class="lightbox__close" type="button" aria-label="Close lightbox">&times;</button>
+    <button class="lightbox__nav lightbox__nav--prev" type="button" aria-label="Previous image">&#8249;</button>
+    <div class="lightbox__stage">
+      <img class="lightbox__img" alt="Selected gallery image preview">
+      <p class="lightbox__caption"></p>
+    </div>
+    <button class="lightbox__nav lightbox__nav--next" type="button" aria-label="Next image">&#8250;</button>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <img src="assets/logo/clean-plus-logo-dark.svg" alt="CLEAN PLUS" width="200" height="45" style="margin-bottom:1rem;">
+          <p style="color:var(--ink-on-dark-muted);max-width:340px;font-size:0.94rem;">Residential and commercial cleaning solutions, with attention to the details that matter.</p>
+        </div>
+        <div>
+          <h3 class="footer-heading">Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="reviews.html">Reviews</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="booking.html">Book Now</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Services</h3>
+          <ul class="footer-links">
+            <li><a href="services.html#residential-deep-cleaning">Residential Deep Cleaning</a></li>
+            <li><a href="services.html#commercial-office-cleaning">Commercial &amp; Office Cleaning</a></li>
+            <li><a href="services.html#glass-cleaning">Glass Cleaning</a></li>
+            <li><a href="services.html#sofa-carpet-shampooing">Sofa &amp; Carpet Shampooing</a></li>
+            <li><a href="services.html#water-tank-cleaning">Water Tank Cleaning</a></li>
+            <li><a href="services.html#special-deep-cleaning">Special Deep Cleaning</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Contact CLEAN PLUS</h3>
+          <ul class="footer-links">
+            <li>MRA64, Eroorwest, Tripunithura,<br>Kochi, Kerala – 682306</li>
+            <li><a href="tel:+918590761649">+91 85907 61649</a></li>
+            <li><a href="tel:+917306848563">+91 73068 48563</a></li>
+            <li><a href="mailto:cleanplus7x24@gmail.com">cleanplus7x24@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>CLEAN PLUS &mdash; Professional Deep Cleaning Services</span>
+        <span>Kochi, Kerala</span>
+      </div>
+    </div>
+  </footer>
+
+  <a class="wa-float" href="https://wa.me/918590761649?text=Hello%2C%20I%20am%20interested%20in%20your%20cleaning%20services.%20Could%20you%20please%20share%20more%20details%3F" target="_blank" rel="noopener noreferrer" aria-label="Chat with CLEAN PLUS on WhatsApp">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></svg>
+    <span class="wa-float__text">WhatsApp</span>
+  </a>
+
+  <script src="js/main.js" defer></script>
+  <script src="js/animations.js" defer></script>
+  <script src="js/gallery.js" defer></script>
+</body>
+</html>

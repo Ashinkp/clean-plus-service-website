@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 120" width="360" height="120" role="img" aria-labelledby="c2-title c2-desc">
+  <title id="c2-title">CLEAN PLUS Logo Concept 2 — Botanical Orbital Monogram</title>
+  <desc id="c2-desc">Fluid orbital swirl cradling a minimalist gable roof, botanical leaf petal, brass plus sign, and dual star glints.</desc>
+  <rect width="360" height="120" rx="12" fill="#f3eee2"/>
+  <g transform="translate(22, 18)">
+    <!-- Kinetic orbital swirl -->
+    <path d="M74 28 C64 12, 34 8, 18 24 C4 38, 6 64, 24 75 C42 86, 68 78, 76 58" fill="none" stroke="#0c1a14" stroke-width="3.2" stroke-linecap="round"/>
+    <!-- Minimalist gable -->
+    <path d="M22 46 L42 26 L62 46" fill="none" stroke="#0c1a14" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Leaf accent growing from right slope -->
+    <path d="M44 46 C44 34, 58 28, 66 36 C64 49, 52 54, 44 46 Z" fill="#4f9d62"/>
+    <!-- Bold Brass Plus -->
+    <path d="M42 52 V68 M34 60 H50" stroke="#c9a85c" stroke-width="3.6" stroke-linecap="round"/>
+    <!-- Sparkles -->
+    <path d="M68 12 L70 17 L75 19 L70 21 L68 26 L66 21 L61 19 L66 17 Z" fill="#c9a85c"/>
+  </g>
+  <text x="120" y="60" font-family="Georgia, 'Times New Roman', serif" font-size="30" font-weight="600" letter-spacing="2.5" fill="#0c1a14">CLEAN <tspan fill="#3f8751">PLUS</tspan></text>
+  <text x="122" y="81" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" letter-spacing="2.2" fill="#4d5c53">PROFESSIONAL DEEP CLEANING</text>
+</svg>

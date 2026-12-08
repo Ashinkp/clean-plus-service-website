@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 120" width="360" height="120" role="img" aria-labelledby="c1-title c1-desc">
+  <title id="c1-title">CLEAN PLUS Logo Concept 1 — Sanctuary Crest</title>
+  <desc id="c1-desc">Architectural roofline sweeping into a protective swirl, enclosing a botanical leaf with an integrated plus mark and brass apex sparkle.</desc>
+  <rect width="360" height="120" rx="12" fill="#0c1a14"/>
+  <g transform="translate(24, 18)">
+    <!-- Architectural roofline & continuous swirl -->
+    <path d="M12 46 L42 18 L72 46" fill="none" stroke="#c9a85c" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M10 54 C14 75, 42 84, 66 72 C78 66, 82 54, 76 46" fill="none" stroke="#c9a85c" stroke-width="2.6" stroke-linecap="round"/>
+    <!-- Botanical leaf forming shelter core -->
+    <path d="M42 29 C55 34, 60 47, 52 59 C47 66, 37 66, 32 59 C24 47, 29 34, 42 29 Z" fill="#4f9d62"/>
+    <!-- Precision Plus negative space inside leaf -->
+    <path d="M42 39 V55 M34 47 H50" stroke="#0c1a14" stroke-width="3.2" stroke-linecap="round"/>
+    <!-- Brass four-point apex sparkle -->
+    <path d="M68 13 L70.2 18.8 L76 21 L70.2 23.2 L68 29 L65.8 23.2 L60 21 L65.8 18.8 Z" fill="#e2c57b"/>
+    <circle cx="20" cy="22" r="2.2" fill="#c9a85c"/>
+  </g>
+  <text x="120" y="60" font-family="Georgia, 'Times New Roman', serif" font-size="30" font-weight="600" letter-spacing="2.5" fill="#f3eee2">CLEAN <tspan fill="#c9a85c">PLUS</tspan></text>
+  <text x="122" y="81" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" letter-spacing="2.2" fill="#a8b5ad">PROFESSIONAL DEEP CLEANING</text>
+</svg>
