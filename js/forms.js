@@ -1,5 +1,5 @@
 /**
- * CLEAN PLUS — Reviews Carousel, Formspree Review Form, and Contact WhatsApp Form
+ * CLEAN PLUS — Reviews Carousel, Cloudflare Review Form, and Contact WhatsApp Form
  */
 (function () {
   'use strict';
@@ -56,9 +56,10 @@
     startAuto();
   }
 
-  // 2. Review Submission Form (Formspree via data-endpoint)
+  // 2. Review Submission Form (Cloudflare Worker -> D1)
   const reviewForm = document.getElementById('review-form');
   if (reviewForm) {
+    const REVIEW_API = 'https://clean-plus-reviews-api.ashinkp33.workers.dev';
     const starBtns = Array.from(reviewForm.querySelectorAll('.star-picker__btn'));
     const ratingInput = document.getElementById('review-rating');
     const statusBox = document.getElementById('review-form-status');
@@ -138,39 +139,21 @@
         return;
       }
 
-      const endpoint = (reviewForm.getAttribute('data-endpoint') || '').trim();
-      const isConfigured =
-        endpoint.length > 0 &&
-        !endpoint.includes('YOUR_FORMSPREE_ID') &&
-        endpoint.startsWith('https://');
-
-      if (!isConfigured) {
-        statusBox.className = 'form-status form-status--info is-visible';
-        statusBox.textContent =
-          'Review submission endpoint is not connected yet, nothing was sent.';
-        return;
-      }
-
       isSubmitting = true;
       submitBtn.disabled = true;
       submitBtn.setAttribute('aria-busy', 'true');
       submitBtn.textContent = 'Sending Review...';
 
       try {
-        const res = await fetch(endpoint, {
+        const res = await fetch(REVIEW_API, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
-            Accept: 'application/json',
           },
           body: JSON.stringify({
             name: nameVal,
             rating: ratingVal,
-            ratingLabel: `${ratingVal} / 5 stars`,
             review: textVal,
-            status: 'Pending approval',
-            _subject: `New CLEAN PLUS Review (${ratingVal}/5) — Pending Approval`,
-            source: 'CLEAN PLUS Website Review Form',
           }),
         });
 
@@ -181,19 +164,19 @@
           payload = null;
         }
 
-        if (!res.ok || !payload || payload.ok !== true) {
-          const detail =
-            payload && Array.isArray(payload.errors) && payload.errors.length
-              ? payload.errors.map((item) => item.message).join(' ')
-              : 'Submission could not be confirmed by Formspree.';
-          throw new Error(detail);
+        if (!res.ok || !payload || payload.success !== true) {
+          throw new Error(
+            payload && payload.message
+              ? payload.message
+              : 'The review could not be submitted. Please try again.'
+          );
         }
 
         reviewForm.reset();
         setRating(0);
         statusBox.className = 'form-status form-status--success is-visible';
         statusBox.innerHTML =
-          '<strong>&#10003; Thank you for your feedback!</strong> Your review has been sent to CLEAN PLUS and will remain pending until reviewed and approved by our team.';
+          '<strong>&#10003; Thank you for your feedback!</strong> Your review has been received and is pending approval by the CLEAN PLUS team.';
       } catch (err) {
         statusBox.className = 'form-status form-status--error is-visible';
         statusBox.textContent =
@@ -209,7 +192,7 @@
     });
   }
 
-  // 3. Contact Page WhatsApp Enquiry Form (contact.html)
+  // 3. Contact Page WhatsApp Enquiry Form (contact.html) — unchanged
   const contactForm = document.getElementById('contact-whatsapp-form');
   if (contactForm) {
     const statusBox = document.getElementById('contact-form-status');
@@ -233,8 +216,8 @@
         ok = false;
       }
 
-      const cleanedDigits = phoneEl.value.replace(/[\s\-()]/g, '').replace(/^\+?91/, '').replace(/^0/, '');
-      if (!/^[6-9]\d{9}$/.test(cleanedDigits)) {
+      const cleanedDigits = phoneEl.value.replace(/[\\s\\-()]/g, '').replace(/^\\+?91/, '').replace(/^0/, '');
+      if (!/^[6-9]\\d{9}$/.test(cleanedDigits)) {
         phoneErr.textContent = 'Please enter a valid 10-digit Indian mobile number.';
         phoneEl.setAttribute('aria-invalid', 'true');
         ok = false;
@@ -252,7 +235,7 @@
         `Name: ${nameEl.value.trim()}`,
         `Mobile: +91 ${cleanedDigits}`,
         `Enquiry: ${msgEl.value.trim()}`,
-      ].join('\n');
+      ].join('\\n');
 
       const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
       statusBox.className = 'form-status form-status--success is-visible';
