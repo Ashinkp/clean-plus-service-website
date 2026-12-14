@@ -56,6 +56,81 @@
     startAuto();
   }
 
+
+
+  // 1b. Load only approved customer reviews from the Cloudflare Worker.
+  const approvedReviewsList = document.getElementById('approved-reviews-list');
+  if (approvedReviewsList) {
+    const REVIEW_API = 'https://clean-plus-reviews-api.ashinkp33.workers.dev';
+
+    function renderApprovedReviews(reviews) {
+      approvedReviewsList.replaceChildren();
+
+      if (!Array.isArray(reviews) || reviews.length === 0) {
+        const empty = document.createElement('p');
+        empty.className = 'review-empty';
+        empty.textContent = 'No approved customer reviews yet. Please check back soon.';
+        approvedReviewsList.appendChild(empty);
+        return;
+      }
+
+      const list = document.createElement('div');
+      list.className = 'approved-reviews-grid';
+
+      reviews.forEach((review) => {
+        const card = document.createElement('article');
+        card.className = 'form-card approved-review-card';
+
+        const stars = document.createElement('div');
+        stars.className = 'review-stars';
+        const rating = Math.max(1, Math.min(5, Number(review.rating) || 0));
+        stars.textContent = '★'.repeat(rating) + '☆'.repeat(5 - rating);
+        stars.setAttribute('aria-label', rating + ' out of 5 stars');
+
+        const quote = document.createElement('p');
+        quote.className = 'review-quote';
+        quote.textContent = review.review || '';
+
+        const meta = document.createElement('p');
+        meta.className = 'review-meta';
+        const name = document.createElement('strong');
+        name.textContent = review.name || 'CLEAN PLUS customer';
+        meta.appendChild(name);
+
+        card.append(stars, quote, meta);
+        list.appendChild(card);
+      });
+
+      approvedReviewsList.appendChild(list);
+    }
+
+    async function loadApprovedReviews() {
+      approvedReviewsList.setAttribute('aria-busy', 'true');
+      try {
+        const response = await fetch(REVIEW_API + '/reviews', {
+          method: 'GET',
+          headers: { 'Accept': 'application/json' },
+          cache: 'no-store'
+        });
+        const payload = await response.json();
+        if (!response.ok || !payload || payload.success !== true) {
+          throw new Error(payload && payload.message ? payload.message : 'Unable to load reviews.');
+        }
+        renderApprovedReviews(payload.reviews);
+      } catch (error) {
+        const message = document.createElement('p');
+        message.className = 'review-load-error';
+        message.textContent = 'Approved reviews could not be loaded right now. Please refresh the page later.';
+        approvedReviewsList.replaceChildren(message);
+        console.error('Unable to load approved CLEAN PLUS reviews:', error);
+      } finally {
+        approvedReviewsList.setAttribute('aria-busy', 'false');
+      }
+    }
+
+    loadApprovedReviews();
+  }
+
   // 2. Review Submission Form (Cloudflare Worker -> D1)
   const reviewForm = document.getElementById('review-form');
   if (reviewForm) {
